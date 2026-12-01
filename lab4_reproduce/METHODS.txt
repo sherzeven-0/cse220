@@ -1,0 +1,28 @@
+CSE220 Lab4 Part C - measurement methods
+
+Scope and baseline
+SPEC2017 rate_int_v2, 20 separately reported workload/input combinations and 59 selected SimPoints. Golden Cove uses its supplied cache hierarchy and timing. The reference disables the data-prefetch framework and all configured data-prefetch instances. Final enables only a DCACHE-trained, DCACHE-targeted stridepc instance. No branch predictor, cache size, cache latency or memory timing is changed. This adopts a no-data-prefetch interpretation of the baseline requirement.
+
+Fixed parameters
+Table entries 256, degree 2, distance/window cap 8, startdis 16, trainnum 4, pref_dl0_fill_dcache 1, pref_dl0schedule_num 1. Wrong-path training and feedback throttling are disabled. Inputs do not select different parameter sets. The supplied replacement implementation selects the greatest last_access timestamp (MRU) when all entries are valid; no LRU policy is claimed. The design is a tuning of the supplied stridepc implementation, not a newly invented predictor.
+
+Weighted performance and coverage
+Use the current normalized selected-SimPoint weights exported by the final verification script. IPC is weighted measured instructions divided by weighted cycles, separately for baseline and final. Speedup is final IPC divided by baseline IPC. Cache misses are weighted correct-path demand misses, including stores and, for MLC, demand instruction fetches. Coverage is the percentage reduction in those misses relative to baseline. Negative coverage is retained. A zero baseline miss count gives N/A. Weighted counts can be fractional. Native per-run counters are used because earlier derived IPC exports were inconsistent. Measured instruction counts are used as observed rather than forced to exactly ten million.
+
+Accuracy and timeliness
+An allocation cohort includes only newly allocated hardware data-prefetch requests created during measurement. Generated candidates, rejected attempts and duplicate submissions merged before allocation are not the accuracy denominator. The original target is retained in offline analysis even if later request processing changes its destination. Demand uses include speculative demands, consistently for both timely hits and late merges.
+
+A request receives at most one useful credit. A first qualifying demand hit while its line is resident at its original target is timely. A demand joining its still-pending request is late. Coalesced same-target prefetches retain one subsequent credit, and request-pointer reuse is reset. Accuracy is useful allocations divided by all cohort allocations. Timeliness is timely useful allocations divided by all useful cohort allocations. Fractions are formed from weighted numerator and denominator counts, not averaged percentages.
+
+Warmup-origin allocations are excluded from quality cohorts even when their effects persist into measurement. Pending or resident-but-unused allocations at interval end remain unused within this finite observation window. Target-layer accuracy does not credit an evicted line subsequently helping at a lower layer. Therefore low target-layer accuracy can coexist with positive performance. These metrics are allocated-request, original-target, finite-window metrics; they are not interchangeable with the framework's smoothed feedback ratios or bus-send counters.
+
+Final does not allocate MLC-target prefetches, so MLC accuracy and timeliness are N/A. MLC demand misses and miss-reduction coverage are still meaningful and are reported. No-allocation DCACHE rows also have N/A accuracy and timeliness. A nonempty allocation cohort with zero useful events has 0% accuracy and N/A timeliness. N/A is not converted to zero or 100%.
+
+Overall performance
+The headline is the equal-weight geometric mean of the 20 workload/input IPC speedups, after within-input SimPoint aggregation. It is not an arithmetic mean of IPC, a geometric mean over individual SimPoints, or a claimed official championship scoring rule.
+
+Verification and provenance
+All 118 baseline/final runs have native counters matching the summaries. All selected inputs and SimPoints are present, with no duplicates or excluded final configurations. Observer event sequence totals and per-allocation accounting reconcile. Frozen source and descriptors match the repository; all four final-batch binary SHA-256 hashes match. The passive observer was regression-checked on mcf/85716: instructions, cycles and DCACHE/MLC miss counts were exactly unchanged.
+
+Experiment exclusions
+The early DEST_DCACHE configuration without the validated fill/scheduling settings had a full prefetch queue and no observed sends; it is not treated as a valid algorithm comparison. The dual-target configuration failed a missing done_func assertion at memory.c:1084 on all five exploratory workloads. It is excluded from performance averages and final tables. No assertion was removed and the cache/memory model was not changed to make it run.

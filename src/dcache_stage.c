@@ -1,3 +1,6 @@
+#define LAB4C_TRACE_FILE "lab4c_dcache_events.csv"
+#include "lab4c_events.h"
+#include "lab4_profile.h"
 /*
  * Copyright 2020 HPS/SAFARI Research Groups
  * Copyright 2025 Litz Lab
@@ -294,6 +297,20 @@ void update_dcache_stage(Stage_Data* src_sd) {
     // re-enter this point (the sole path was OS_WAIT_MEM -> busy port -> OS_WAIT_DCACHE);
     // op_set_dcache_cycle is write-once and asserts dcache_cycle was unset.
     op_set_dcache_cycle(op, cycle_count);
+    if (!op->off_path && op->uop->mem_type == MEM_LD &&
+        warmup_dump_done && warmup_dump_done[op->proc_id])
+      lab4_signature(op->proc_id, op->inst->addr, op->inst->inst_size,
+                     op->inst->opcode_lsb, op->inst->opcode_msb,
+                     op->inst->name);
+    if (!op->off_path && op->uop->mem_type == MEM_LD &&
+        warmup_dump_done && warmup_dump_done[op->proc_id])
+      lab4_load_order(op->proc_id, op->inst_uid, op->uop->uop_seq_num,
+                      op->uop->load_seq_num, op->unique_num, op->op_num,
+                      op->inst->addr, op->oracle_info.va);
+    if (!op->off_path && op->uop->mem_type == MEM_LD)
+      lab4_log("lab4_dcache.csv", "LOAD_ACCESS", op->proc_id,
+               warmup_dump_done && warmup_dump_done[op->proc_id],
+               op->unique_num, op->inst->addr, op->oracle_info.va);
 
     // memory ops are marked as scheduled so that they can be removed from the node->rdy_list
     op->state = OS_SCHEDULED;
@@ -597,6 +614,8 @@ static inline Flag dcache_miss_new_mem_req(Op* op, Addr line_addr, Mem_Req_Type 
 }
 
 static inline void dcache_cacheline_hit(Op* op, Addr line_addr, Dcache_Data* line) {
+  if (line->HW_prefetched && (op->uop->mem_type == MEM_LD || op->uop->mem_type == MEM_ST))
+    LAB4C_EVENT("HIT", op->proc_id, NULL, NULL, line_addr, 0, DEST_DCACHE, 0);
   /* prefetching handle */
   if (PREF_FRAMEWORK_ON && (PREF_UPDATE_ON_WRONGPATH || !op->off_path)) {
     // if framework is on use new prefetcher. otherwise old one
@@ -696,6 +715,9 @@ static inline void dcache_cacheline_miss(Op* op, Addr line_addr) {
         STAT_EVENT(op->proc_id, DCACHE_MISS);
         STAT_EVENT(op->proc_id, DCACHE_MISS_ONPATH);
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD_ONPATH);
+        lab4_log("lab4_dcache.csv", "DCACHE_LD_MISS", op->proc_id,
+                 warmup_dump_done && warmup_dump_done[op->proc_id],
+                 op->unique_num, op->inst->addr, op->oracle_info.va);
         op->oracle_info.dcmiss = TRUE;
         STAT_EVENT(op->proc_id, DCACHE_MISS_LD);
       } else {
@@ -855,6 +877,8 @@ static inline Dcache_Data* dcache_fill_get_cacheline(Mem_Req* req) {
         (req->op_count ? req->oldest_op_unique_num : -1));
 
   data = (Dcache_Data*)cache_insert(&dc->dcache, dc->proc_id, req->addr, &line_addr, &repl_line_addr);
+  if (repl_line_valid)
+    LAB4C_EVENT("EVICT", req->proc_id, req, NULL, repl_line_addr, 0, DEST_DCACHE, 0);
   ASSERT(dc->proc_id, req->emitted_cycle);
   ASSERT(dc->proc_id, cycle_count >= req->emitted_cycle);
   ASSERT(dc->proc_id, ((int)req->mlc_hit + (int)req->l1_hit) < 2);
@@ -876,6 +900,7 @@ static inline Dcache_Data* dcache_fill_get_cacheline(Mem_Req* req) {
 }
 
 static inline void dcache_fill_process_cacheline(Mem_Req* req, Dcache_Data* data) {
+  LAB4C_EVENT("FILL", req->proc_id, req, NULL, req->addr, 0, DEST_DCACHE, 0);
   /* collect wp stat */
   dcache_fill_wp_collect_stats(data, req);
 

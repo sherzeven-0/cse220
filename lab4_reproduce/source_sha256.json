@@ -1,0 +1,13 @@
+{
+  "src/prefetcher/pref_stridepc.c": "d56b2ba0dd9ce07e24fdd8a85deb334bf714b6c59a92ae774b843d33d3581425",
+  "src/prefetcher/pref_stridepc.h": "61b5a58fa044aaaea9655b64b546aa9c4edba580d85c70598220d39413ae526c",
+  "src/prefetcher/pref_stridepc.param.def": "8d5644a68b6569e94509e0c0083b14357a28dad6c8af852d164cb1ff7df0c56d",
+  "src/prefetcher/pref_common.c": "aedff23bc7063ace5cafa3ee1bbd8fa7f4a9130eaaba590fcbed2148200e4f45",
+  "src/prefetcher/pref_common.h": "a4c380d2b30256ddf770e3106f9a4165a22ef640a263ef485aae252bc4c1330d",
+  "src/prefetcher/pref.param.def": "4118178ae447b79817fde995339e6901fd69d746ee8eb1fa6e4d1a59e80a7c59",
+  "src/PARAMS.golden_cove": "9194a20aefaaa01b91d10cc3d590693b04d508abbff4d649af212d6638c223e2",
+  "src/memory/memory.c": "f63e9f5f5bb87e7219dec4ac94dad4649b846a2c79a4ee6dd32c7d7874a03e85",
+  "src/dcache_stage.c": "2a4db1629d3a7f0f88d63dde23851c69eb198e8d8f45512d04caa4091f76689e",
+  "src/lab4c_events.h": "991c9886b339528d954ff233a26d2879867703d728030b986eef012b795b3146",
+  "src/lab4_profile.h": "d4fbeb25030056cb340126223a455d3b9439e985bdc3b66ae4f93ff65a4fe14d"
+}

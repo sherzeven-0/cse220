@@ -1,3 +1,7 @@
+#define LAB4C_TRACE_FILE "lab4c_memory_events.csv"
+#include "lab4c_events.h"
+unsigned long long lab4c_event_sequence = 0;
+#include "lab4_profile.h"
 /* Copyright 2020 HPS/SAFARI Research Groups
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -1031,6 +1035,8 @@ static inline void mem_invalidate_on_promote(Mem_Req* req, Cache* cache, Flag di
   }
   Addr inval_line_addr;
   cache_invalidate(cache, req->addr, &inval_line_addr);
+  if (cache == &MLC(req->proc_id)->cache)
+    LAB4C_EVENT("EVICT", req->proc_id, req, NULL, req->addr, 0, DEST_MLC, 0);
   req->dirty_l0 |= dirty;
   STAT_EVENT(req->proc_id, inval_stat);
 }
@@ -1222,6 +1228,7 @@ Flag mem_process_mlc_hit_access(Mem_Req* req, Mem_Queue_Entry* mlc_queue_entry, 
       if ((req->type == MRT_DFETCH) || (req->type == MRT_DSTORE) || (req->type == MRT_IFETCH)) {
         if (data->prefetch) {  // prefetch hit
           DEBUG(req->proc_id, "%7lld mlc prefetch hit %d\n", cycle_count, (int)(req->addr));
+          LAB4C_EVENT("HIT", req->proc_id, req, NULL, req->addr, 0, DEST_MLC, 0);
           STAT_EVENT(req->proc_id, MLC_PREF_HIT);
           if (!data->seen_prefetch) {
             data->seen_prefetch = TRUE;
@@ -1456,6 +1463,10 @@ static Flag mem_process_mlc_miss_access(Mem_Req* req, Mem_Queue_Entry* mlc_queue
       STAT_EVENT(req->proc_id, CORE_MLC_MISS);
       STAT_EVENT(req->proc_id, MLC_MISS_ONPATH + req->off_path);
     }
+    if (req->type == MRT_DFETCH && !req->off_path)
+      lab4_log("lab4_mlc.csv", "MLC_DFETCH_MISS", req->proc_id,
+               warmup_dump_done && warmup_dump_done[req->proc_id],
+               req->oldest_op_unique_num, req->loadPC, req->addr);
     STAT_EVENT(req->proc_id, MLC_MISS_ALL);
     STAT_EVENT(req->proc_id, MLC_MISS_ALL_ONPATH + req->off_path);
 
@@ -2371,6 +2382,7 @@ Flag scan_stores(Addr addr, uns size) {
 /* A demand folded into an in-flight prefetch for the same line: the prefetch did not
    arrive in time to have saved the miss. */
 static inline void mem_record_late_prefetch(Mem_Req* pref) {
+  LAB4C_EVENT("LATE", pref->proc_id, pref, NULL, pref->addr, 0, 0, 0);
   if (pref->destination == DEST_MLC) {
     STAT_EVENT(pref->proc_id, MLC_PREF_LATE);
   } else if (pref->destination == DEST_L1) {
@@ -2392,6 +2404,9 @@ static void mem_merge_reqs(Mem_Req* survivor, Mem_Req* victim) {
   Counter* vun;
 
   ASSERT(survivor->proc_id, survivor != victim);
+  LAB4C_EVENT("MERGE", survivor->proc_id, survivor, victim, survivor->addr, 0, 0,
+              (mem_req_type_is_demand(survivor->type) ? 1 : 0) |
+              (mem_req_type_is_demand(victim->type) ? 2 : 0));
   ASSERT(survivor->proc_id, survivor->type != MRT_WB && survivor->type != MRT_WB_NODIRTY);
   ASSERT(survivor->proc_id, victim->type != MRT_WB && victim->type != MRT_WB_NODIRTY);
 
@@ -3005,6 +3020,7 @@ static void mem_init_new_req(Mem_Req* new_req, Mem_Req_Type type, Mem_Queue_Type
   new_req->reserved_entry_count = 0;
   new_req->reserved_levels = 0;
   new_req->merged_on_descent = FALSE;
+  LAB4C_EVENT("RESET", proc_id, new_req, NULL, addr, 0, 0, 0);
   // TODO: actually populate mem_flat_bank, mem_channel, and mem_bank by
   // grabbing that information from Ramulator
   /*
@@ -3320,6 +3336,9 @@ Flag new_mem_req(Mem_Req_Type type, uns8 proc_id, Addr addr, uns size, uns delay
   new_req->global_hist = (pref_info ? pref_info->global_hist : 0);
   new_req->bw_prefetch = (pref_info ? pref_info->bw_limited : FALSE);
   new_req->destination = destination;
+  if (type == MRT_DPRF && new_req->prefetcher_id != 0 &&
+      (destination == DEST_DCACHE || destination == DEST_MLC))
+    LAB4C_EVENT("ISSUE", proc_id, new_req, NULL, addr, 0, destination, 0);
   if (type == MRT_FDIPPRFON || type == MRT_FDIPPRFOFF || type == MRT_FDIPPRFALT) {
     if (fdip_off_path(proc_id, 0))
       new_req->fdip_pref_off_path = 1;
@@ -3999,6 +4018,8 @@ static void mem_demote_commit(Cache* cache, uns8 proc_id, Addr line_addr, Flag d
                               Stat_Enum demote_stat) {
   Addr insert_addr, victim_addr;
   L1_Data* data = (L1_Data*)cache_insert(cache, proc_id, line_addr, &insert_addr, &victim_addr);
+  if (cache == &MLC(proc_id)->cache)
+    LAB4C_EVENT("OTHER_FILL", proc_id, NULL, NULL, line_addr, victim_addr, DEST_MLC, 0);
   data->proc_id = proc_id;
   data->dirty = dirty;
   data->prefetch = prefetch;
@@ -4232,6 +4253,7 @@ Flag mlc_fill_line(Mem_Req* req) {
   } else {
     data = (MLC_Data*)cache_insert(&MLC(req->proc_id)->cache, req->proc_id, req->addr, &line_addr, &repl_line_addr);
   }
+  LAB4C_EVENT("FILL", req->proc_id, req, NULL, req->addr, repl_line_addr, DEST_MLC, 0);
   /* this will make it bring the line into the mlc and then modify it */
   data->proc_id = req->proc_id;
 

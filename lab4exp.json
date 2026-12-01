@@ -1,0 +1,507 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp",
+  "workload_manager": "manual",
+  "root_dir": "/home/zxie",
+  "application_dir": "/home/zxie/applications",
+  "scarab_path": "/home/zxie/cs220/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/home/zxie/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "mcf_r",
+      "cluster_id": 85716,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "mcf_r",
+      "cluster_id": 93581,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "mcf_r",
+      "cluster_id": 19408,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "omnetpp_r",
+      "cluster_id": 89111,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "omnetpp_r",
+      "cluster_id": 2420,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xalancbmk_r",
+      "cluster_id": 14116,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xalancbmk_r",
+      "cluster_id": 104011,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xalancbmk_r",
+      "cluster_id": 44066,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r",
+      "cluster_id": 20105,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r",
+      "cluster_id": 5933,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r",
+      "cluster_id": 2726,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_2",
+      "cluster_id": 40606,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_2",
+      "cluster_id": 28352,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_2",
+      "cluster_id": 2443,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_3",
+      "cluster_id": 34685,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_3",
+      "cluster_id": 36264,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "xz_r_3",
+      "cluster_id": 51271,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r",
+      "cluster_id": 109678,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r",
+      "cluster_id": 67197,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r",
+      "cluster_id": 52790,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_2",
+      "cluster_id": 45284,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_2",
+      "cluster_id": 55827,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_2",
+      "cluster_id": 43154,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_3",
+      "cluster_id": 12723,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_3",
+      "cluster_id": 51347,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "perlbench_r_3",
+      "cluster_id": 67123,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r",
+      "cluster_id": 17210,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r",
+      "cluster_id": 18096,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r",
+      "cluster_id": 2258,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_2",
+      "cluster_id": 2707,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_2",
+      "cluster_id": 20812,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_2",
+      "cluster_id": 10399,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_3",
+      "cluster_id": 2198,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_3",
+      "cluster_id": 14493,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_3",
+      "cluster_id": 9591,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_4",
+      "cluster_id": 7196,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_4",
+      "cluster_id": 1886,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_4",
+      "cluster_id": 1754,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_5",
+      "cluster_id": 2025,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_5",
+      "cluster_id": 1956,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "gcc_r_5",
+      "cluster_id": 2083,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r",
+      "cluster_id": 35371,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r",
+      "cluster_id": 11255,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r",
+      "cluster_id": 12295,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_2",
+      "cluster_id": 98383,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_2",
+      "cluster_id": 104659,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_2",
+      "cluster_id": 45590,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_3",
+      "cluster_id": 194540,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_3",
+      "cluster_id": 175247,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "x264_r_3",
+      "cluster_id": 33181,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "deepsjeng_r",
+      "cluster_id": 50298,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "deepsjeng_r",
+      "cluster_id": 41830,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "deepsjeng_r",
+      "cluster_id": 3284,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "leela_r",
+      "cluster_id": 148156,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "leela_r",
+      "cluster_id": 207092,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "leela_r",
+      "cluster_id": 42427,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "exchange2_r",
+      "cluster_id": 141811,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "exchange2_r",
+      "cluster_id": 41002,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": "exchange2_r",
+      "cluster_id": 30781,
+      "simulation_type": "memtrace",
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "params": "--pref_num_mlc_prefetchers 0 --pref_num_l1_prefetchers 0 --pref_update_on_wrongpath 0 --pref_throttlefb_on 0 --pref_framework_on 0 --pref_num_dcache_prefetchers 0 --pref_dl0_fill_dcache 1 --pref_dl0schedule_num 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "final": {
+      "params": "--pref_num_mlc_prefetchers 0 --pref_num_l1_prefetchers 0 --pref_update_on_wrongpath 0 --pref_throttlefb_on 0 --pref_framework_on 1 --pref_num_dcache_prefetchers 1 --pref_stridepc_table_n 256 --pref_stridepc_degree 2 --pref_stridepc_distance 8 --pref_stridepc_trainnum 4 --pref_stridepc_startdis 16 --pref_dcache_prefetchers TYPE_STRIDEPC,DEST_DCACHE --pref_dl0_fill_dcache 1 --pref_dl0schedule_num 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  }
+}

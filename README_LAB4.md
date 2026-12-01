@@ -17,7 +17,10 @@ Final settings: 256 table entries, degree 2, internal window cap 8, initial lead
 are enabled. No MLC- or LLC-trained instance is configured. See the JSON for all
 explicit command-line parameters. `scarab_head` instructs this scarab-infra
 version to build the committed HEAD of `scarab_path`; commit the final sources
-before building. No `SCI_ALLOW_SCARAB_CURRENT` override is needed.
+before running. Start through `sci --sim`: this infra version resolves the
+`scarab_head` alias there and builds its commit as needed. Its standalone
+`--build-scarab` entry can instead treat that alias as a literal cache filename.
+No `SCI_ALLOW_SCARAB_CURRENT` override is needed.
 
 ## Prerequisites and local paths
 
@@ -45,7 +48,6 @@ For the original directory layout:
 ```bash
 cp /home/zxie/cs220/scarab/lab4exp.json /home/zxie/cs220/scarab-infra/json/lab4exp.json
 cd /home/zxie/cs220/scarab-infra
-./sci --build-scarab lab4exp
 SCI_KEEP_DOCKER_IMAGES=1 ./sci --sim lab4exp
 ./sci --status lab4exp
 ```
@@ -87,6 +89,15 @@ MLC demand misses and coverage still enter the results. Zero denominators
 remain N/A. Negative coverage is retained.
 
 ## Reference results and storage
+
+An independent local clone of commit `f762d80` compiled through `sci --sim`
+and completed both baseline and final on mcf_r/85716. All eleven recorded source
+hashes, six native counters per configuration, and prefetch quality counts
+matched the frozen reported run exactly. Baseline IPC was 0.756077106 and final
+IPC was 1.008030989, giving 1.333238343x speedup for that SimPoint. Final DCACHE
+quality counts were 98,560 allocations, 79,161 timely uses, and 18,182 late uses.
+This smoke test verifies the submitted source and build/run path; it is not a
+claim that all 118 runs were repeated from the fresh clone.
 
 The final evaluation obtained a 3.236574% geometric mean IPC improvement over
 the 20 inputs. Weighted full-input speedups were approximately 1.458474 for
